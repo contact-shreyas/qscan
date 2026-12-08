@@ -1,0 +1,317 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:9be5f906-6804-4684-a16a-997ae096895a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T08:59:19+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qscan",
+          "version": "0.1.0",
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/contact-shreyas/qscan"
+            }
+          ]
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qscan:readiness-score",
+        "value": "29"
+      },
+      {
+        "name": "qscan:count:broken",
+        "value": "0"
+      },
+      {
+        "name": "qscan:count:quantum-vulnerable",
+        "value": "5"
+      },
+      {
+        "name": "qscan:count:weakened",
+        "value": "0"
+      },
+      {
+        "name": "qscan:count:unknown",
+        "value": "0"
+      },
+      {
+        "name": "qscan:count:pqc-safe",
+        "value": "2"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@lab:8444",
+      "name": "TLS @ lab:8444",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "crypto/algorithm/ecdh-x25519",
+            "crypto/algorithm/aes-256-gcm"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:enabled-versions",
+          "value": "TLS-1.3, TLS-1.2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lab:8444"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh-x25519",
+      "name": "ECDH-X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128,
+          "curve": "Curve25519"
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "Key exchange is the most urgent item ('harvest now, decrypt later'). Enable the hybrid X25519MLKEM768 TLS group now (OpenSSL 3.5+, BoringSSL, Go 1.24+), then move to ML-KEM (FIPS 203)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lab:8444"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "nistQuantumSecurityLevel": 5,
+          "classicalSecurityLevel": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "No action needed: quantum-resistant under current NIST guidance."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lab:8444"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha256withecdsa",
+      "name": "SHA256withECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256",
+      "name": "ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "classicalSecurityLevel": 128,
+          "curve": "P-256"
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ab16fa203c00eae843595926",
+      "name": "lab-classical",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "O=HybridPKI Lab,CN=lab-classical",
+          "issuerName": "O=HybridPKI Lab,CN=HybridPKI Lab Classical (ECDSA P-256) Issuing CA",
+          "notValidBefore": "2026-12-08T08:45:09+00:00",
+          "notValidAfter": "2027-03-08T08:45:09+00:00",
+          "signatureAlgorithmRef": "crypto/algorithm/sha256withecdsa",
+          "subjectPublicKeyRef": "crypto/algorithm/ecdsa-p-256",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035."
+        },
+        {
+          "name": "qscan:sha256",
+          "value": "ab16fa203c00eae843595926edb8364164a025d73b1dd77cdbd82fa4726e534b"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lab:8444"
+          },
+          {
+            "location": "/certs/classical/server.crt#0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/6e7b7e3b43098ff77627093c",
+      "name": "HybridPKI Lab Classical (ECDSA P-256) Issuing CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "O=HybridPKI Lab,CN=HybridPKI Lab Classical (ECDSA P-256) Issuing CA",
+          "issuerName": "CN=HybridPKI Lab Classical (ECDSA P-256) Root CA,O=HybridPKI Lab",
+          "notValidBefore": "2026-12-08T08:45:09+00:00",
+          "notValidAfter": "2031-12-07T08:45:09+00:00",
+          "signatureAlgorithmRef": "crypto/algorithm/sha256withecdsa",
+          "subjectPublicKeyRef": "crypto/algorithm/ecdsa-p-256",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035."
+        },
+        {
+          "name": "qscan:sha256",
+          "value": "6e7b7e3b43098ff77627093ca61c8446ec38b027bab6bf2ea862f8267a8ea43e"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/certs/classical/server.crt#1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/32565eaf735c9430d00e6189",
+      "name": "HybridPKI Lab Classical (ECDSA P-256) Root CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=HybridPKI Lab Classical (ECDSA P-256) Root CA,O=HybridPKI Lab",
+          "issuerName": "CN=HybridPKI Lab Classical (ECDSA P-256) Root CA,O=HybridPKI Lab",
+          "notValidBefore": "2026-12-08T08:45:09+00:00",
+          "notValidAfter": "2036-12-05T08:45:09+00:00",
+          "signatureAlgorithmRef": "crypto/algorithm/sha256withecdsa",
+          "subjectPublicKeyRef": "crypto/algorithm/ecdsa-p-256",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035."
+        },
+        {
+          "name": "qscan:sha256",
+          "value": "32565eaf735c9430d00e6189206791599123292d18abf75e5a7cbed3fe60a4d8"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/certs/classical/root.pem"
+          }
+        ]
+      }
+    }
+  ]
+}

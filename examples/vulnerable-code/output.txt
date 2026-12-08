@@ -1,0 +1,37 @@
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Risk               ┃ Location                      ┃ Algorithm           ┃ Usage               ┃ Detail                                            ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Broken now         │ Legacy.java:8                 │ MD5                 │ hash                │ rule java-digest                                  │
+│ Broken now         │ Legacy.java:9                 │ AES-ECB             │ encryption          │ rule java-cipher                                  │
+│ Broken now         │ Legacy.java:10                │ SHA1withRSA         │ signature           │ rule java-signature                               │
+│ Broken now         │ leaked.env:2                  │ RSA                 │ hardcoded private   │ rule private-key-in-repo                          │
+│                    │                               │                     │ key                 │                                                   │
+│ Broken now         │ legacy_crypto.py:9            │ RSA-1024            │ key generation      │ rule py-rsa-keygen                                │
+│ Broken now         │ legacy_crypto.py:11           │ MD5                 │ hash                │ rule py-hash-weak                                 │
+│ Broken now         │ legacy_crypto.py:12           │ SHA-1               │ hash                │ rule py-hash-weak                                 │
+│ Broken now         │ legacy_crypto.py:13           │ 3DES                │ encryption          │ rule py-3des                                      │
+│ Broken now         │ legacy_crypto.py:14           │ AES-ECB             │ encryption          │ rule py-ecb                                       │
+│ Broken now         │ main.go:18                    │ TLS-1.0             │ TLS configuration   │ rule go-tls-min                                   │
+│ Broken now         │ nginx.conf:4                  │ TLS-1.0             │ TLS configuration   │ rule conf-legacy-tls                              │
+│ Broken now         │ nginx.conf:5                  │ RC4                 │ TLS configuration   │ rule conf-weak-ciphers                            │
+│ Broken now         │ server.js:6                   │ SHA-1               │ hash                │ rule js-hash-weak                                 │
+│ Broken now         │ server.js:7                   │ 3DES                │ encryption          │ rule js-cipher                                    │
+│ Quantum-vulnerable │ Legacy.java:7                 │ ECDSA               │ key generation      │ rule java-kpg                                     │
+│ Quantum-vulnerable │ Legacy.java:11                │ ECDH                │ key agreement       │ rule java-keyagreement                            │
+│ Quantum-vulnerable │ legacy_crypto.py:8            │ RSA-2048            │ key generation      │ rule py-rsa-keygen                                │
+│ Quantum-vulnerable │ legacy_crypto.py:10           │ ECDSA-P-256         │ key generation      │ rule py-ec-keygen                                 │
+│ Quantum-vulnerable │ main.go:14                    │ RSA-3072            │ key generation      │ rule go-rsa                                       │
+│ Quantum-vulnerable │ main.go:15                    │ ECDSA-P-384         │ key generation      │ rule go-ecdsa                                     │
+│ Quantum-vulnerable │ server.js:4                   │ RSA                 │ key generation      │ rule js-keypair                                   │
+│ Quantum-vulnerable │ server.js:5                   │ ECDH                │ key agreement       │ rule js-ecdh                                      │
+│ PQC-safe           │ main.go:16                    │ ML-KEM-768          │ key encapsulation   │ rule go-mlkem                                     │
+│                    │                               │                     │ (PQC)               │                                                   │
+│ PQC-safe           │ main.go:18                    │ X25519MLKEM768      │ TLS key exchange    │ rule go-tls-hybrid                                │
+│ PQC-safe           │ nginx.conf:10                 │ X25519MLKEM768      │ TLS key exchange    │ rule conf-hybrid-group                            │
+│ PQC-safe           │ server.js:8                   │ AES-256-GCM         │ encryption          │ rule js-cipher                                    │
+└────────────────────┴───────────────────────────────┴─────────────────────┴─────────────────────┴───────────────────────────────────────────────────┘
+
+Readiness score: 15/100   Broken now: 14   Quantum-vulnerable: 8   Weakened: 0   Review: 0   PQC-safe: 4
+Not ready: 14 asset(s) are insecure today, fix these first.
+CBOM written to /out/vulnerable-code/cbom.json
+HTML report written to /out/vulnerable-code/report.html

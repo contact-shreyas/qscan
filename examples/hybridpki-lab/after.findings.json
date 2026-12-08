@@ -1,0 +1,158 @@
+[
+  {
+    "source": "certificate",
+    "location": "/certs/pqc/root.pem",
+    "asset_type": "certificate",
+    "algorithm": "ML-DSA-65",
+    "usage": "certificate",
+    "risk": "pqc-safe",
+    "recommendation": "No action needed: quantum-resistant under current NIST guidance.",
+    "detail": "HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA: key ML-DSA-65, signed with ML-DSA-65, expires 2036-12-05, self-signed, CA certificate",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "subject": "CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA,O=HybridPKI Lab",
+      "issuer": "CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA,O=HybridPKI Lab",
+      "serial": "250C8E100A7D20DB86CBCBBB4C8EC2C0411B1B99",
+      "not_before": "2026-12-08T08:45:09+00:00",
+      "not_after": "2036-12-05T08:45:09+00:00",
+      "expired": false,
+      "self_signed": true,
+      "is_ca": true,
+      "public_key_algorithm": "ML-DSA-65",
+      "signature_algorithm": "ML-DSA-65",
+      "sha256": "190100b7c085cbe970b076bf4313d6b0388ffdae60275bf52aac7af398b6342e"
+    }
+  },
+  {
+    "source": "certificate",
+    "location": "/certs/pqc/server.crt#0",
+    "asset_type": "certificate",
+    "algorithm": "ML-DSA-65",
+    "usage": "certificate",
+    "risk": "pqc-safe",
+    "recommendation": "No action needed: quantum-resistant under current NIST guidance.",
+    "detail": "lab-pqc: key ML-DSA-65, signed with ML-DSA-65, expires 2027-03-08",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "subject": "O=HybridPKI Lab,CN=lab-pqc",
+      "issuer": "O=HybridPKI Lab,CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Issuing CA",
+      "serial": "5A7B6A8D2C021423",
+      "not_before": "2026-12-08T08:45:10+00:00",
+      "not_after": "2027-03-08T08:45:10+00:00",
+      "expired": false,
+      "self_signed": false,
+      "is_ca": false,
+      "public_key_algorithm": "ML-DSA-65",
+      "signature_algorithm": "ML-DSA-65",
+      "sha256": "c584ea8d37a2592ddd2d81d7189ff8656be17deffe6cc35542605d073509e96e"
+    }
+  },
+  {
+    "source": "certificate",
+    "location": "/certs/pqc/server.crt#1",
+    "asset_type": "certificate",
+    "algorithm": "ML-DSA-65",
+    "usage": "certificate",
+    "risk": "pqc-safe",
+    "recommendation": "No action needed: quantum-resistant under current NIST guidance.",
+    "detail": "HybridPKI Lab Post-Quantum (ML-DSA-65) Issuing CA: key ML-DSA-65, signed with ML-DSA-65, expires 2031-12-07, CA certificate",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "subject": "O=HybridPKI Lab,CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Issuing CA",
+      "issuer": "CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA,O=HybridPKI Lab",
+      "serial": "4A41B25792E46B37",
+      "not_before": "2026-12-08T08:45:09+00:00",
+      "not_after": "2031-12-07T08:45:09+00:00",
+      "expired": false,
+      "self_signed": false,
+      "is_ca": true,
+      "public_key_algorithm": "ML-DSA-65",
+      "signature_algorithm": "ML-DSA-65",
+      "sha256": "2af2f2b690b2e9db1cc215c056ae65ece8311f47e6b1384fd085813731529e54"
+    }
+  },
+  {
+    "source": "tls",
+    "location": "lab:8443",
+    "asset_type": "protocol",
+    "algorithm": "TLS-1.3",
+    "usage": "protocol versions",
+    "risk": "pqc-safe",
+    "recommendation": "TLS 1.0/1.1 disabled.",
+    "detail": "enabled: TLS-1.3",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "versions": {
+        "TLS-1.3": true,
+        "TLS-1.2": false,
+        "TLS-1.1": false,
+        "TLS-1.0": false
+      },
+      "negotiated": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384"
+    }
+  },
+  {
+    "source": "tls",
+    "location": "lab:8443",
+    "asset_type": "algorithm",
+    "algorithm": "X25519MLKEM768",
+    "usage": "TLS key exchange",
+    "risk": "pqc-safe",
+    "recommendation": "No action needed: quantum-resistant under current NIST guidance.",
+    "detail": "hybrid PQC groups accepted: X25519MLKEM768; classical also accepted: x25519",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "groups": {
+        "X25519MLKEM768": "accepted",
+        "SecP256r1MLKEM768": "alert",
+        "SecP384r1MLKEM1024": "alert",
+        "x25519": "accepted",
+        "secp256r1": "alert"
+      }
+    }
+  },
+  {
+    "source": "tls",
+    "location": "lab:8443",
+    "asset_type": "algorithm",
+    "algorithm": "AES-256-GCM",
+    "usage": "TLS bulk encryption",
+    "risk": "pqc-safe",
+    "recommendation": "No action needed: quantum-resistant under current NIST guidance.",
+    "detail": "negotiated TLS_AES_256_GCM_SHA384 over TLSv1.3",
+    "line": null,
+    "evidence": null,
+    "extra": {}
+  },
+  {
+    "source": "tls",
+    "location": "lab:8443",
+    "asset_type": "certificate",
+    "algorithm": "ML-DSA-65",
+    "usage": "server certificate",
+    "risk": "pqc-safe",
+    "recommendation": "No action needed: quantum-resistant under current NIST guidance.",
+    "detail": "lab-pqc: key ML-DSA-65, signed with ML-DSA-65, expires 2027-03-08",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "subject": "O=HybridPKI Lab,CN=lab-pqc",
+      "issuer": "O=HybridPKI Lab,CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Issuing CA",
+      "serial": "5A7B6A8D2C021423",
+      "not_before": "2026-12-08T08:45:10+00:00",
+      "not_after": "2027-03-08T08:45:10+00:00",
+      "expired": false,
+      "self_signed": false,
+      "is_ca": false,
+      "public_key_algorithm": "ML-DSA-65",
+      "signature_algorithm": "ML-DSA-65",
+      "sha256": "c584ea8d37a2592ddd2d81d7189ff8656be17deffe6cc35542605d073509e96e"
+    }
+  }
+]

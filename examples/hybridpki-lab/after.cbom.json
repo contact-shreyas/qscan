@@ -1,0 +1,292 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a3f3d353-2203-4567-a5d0-4ff53bd12ad1",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T08:59:20+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "qscan",
+          "version": "0.1.0",
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/contact-shreyas/qscan"
+            }
+          ]
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "qscan:readiness-score",
+        "value": "100"
+      },
+      {
+        "name": "qscan:count:broken",
+        "value": "0"
+      },
+      {
+        "name": "qscan:count:quantum-vulnerable",
+        "value": "0"
+      },
+      {
+        "name": "qscan:count:weakened",
+        "value": "0"
+      },
+      {
+        "name": "qscan:count:unknown",
+        "value": "0"
+      },
+      {
+        "name": "qscan:count:pqc-safe",
+        "value": "7"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@lab:8443",
+      "name": "TLS @ lab:8443",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "crypto/algorithm/x25519mlkem768",
+            "crypto/algorithm/aes-256-gcm"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:enabled-versions",
+          "value": "TLS-1.3"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lab:8443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3,
+          "classicalSecurityLevel": 128,
+          "parameterSetIdentifier": "768"
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "No action needed: quantum-resistant under current NIST guidance."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lab:8443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "nistQuantumSecurityLevel": 5,
+          "classicalSecurityLevel": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "No action needed: quantum-resistant under current NIST guidance."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lab:8443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-dsa-65",
+      "name": "ML-DSA-65",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 3,
+          "parameterSetIdentifier": "65"
+        },
+        "oid": "2.16.840.1.101.3.4.3.18"
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "No action needed: quantum-resistant under current NIST guidance."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/c584ea8d37a2592ddd2d81d7",
+      "name": "lab-pqc",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "O=HybridPKI Lab,CN=lab-pqc",
+          "issuerName": "O=HybridPKI Lab,CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Issuing CA",
+          "notValidBefore": "2026-12-08T08:45:10+00:00",
+          "notValidAfter": "2027-03-08T08:45:10+00:00",
+          "signatureAlgorithmRef": "crypto/algorithm/ml-dsa-65",
+          "subjectPublicKeyRef": "crypto/algorithm/ml-dsa-65",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "No action needed: quantum-resistant under current NIST guidance."
+        },
+        {
+          "name": "qscan:sha256",
+          "value": "c584ea8d37a2592ddd2d81d7189ff8656be17deffe6cc35542605d073509e96e"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "lab:8443"
+          },
+          {
+            "location": "/certs/pqc/server.crt#0"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/2af2f2b690b2e9db1cc215c0",
+      "name": "HybridPKI Lab Post-Quantum (ML-DSA-65) Issuing CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "O=HybridPKI Lab,CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Issuing CA",
+          "issuerName": "CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA,O=HybridPKI Lab",
+          "notValidBefore": "2026-12-08T08:45:09+00:00",
+          "notValidAfter": "2031-12-07T08:45:09+00:00",
+          "signatureAlgorithmRef": "crypto/algorithm/ml-dsa-65",
+          "subjectPublicKeyRef": "crypto/algorithm/ml-dsa-65",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "No action needed: quantum-resistant under current NIST guidance."
+        },
+        {
+          "name": "qscan:sha256",
+          "value": "2af2f2b690b2e9db1cc215c056ae65ece8311f47e6b1384fd085813731529e54"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/certs/pqc/server.crt#1"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/190100b7c085cbe970b076bf",
+      "name": "HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA,O=HybridPKI Lab",
+          "issuerName": "CN=HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA,O=HybridPKI Lab",
+          "notValidBefore": "2026-12-08T08:45:09+00:00",
+          "notValidAfter": "2036-12-05T08:45:09+00:00",
+          "signatureAlgorithmRef": "crypto/algorithm/ml-dsa-65",
+          "subjectPublicKeyRef": "crypto/algorithm/ml-dsa-65",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "qscan:risk",
+          "value": "pqc-safe"
+        },
+        {
+          "name": "qscan:recommendation",
+          "value": "No action needed: quantum-resistant under current NIST guidance."
+        },
+        {
+          "name": "qscan:sha256",
+          "value": "190100b7c085cbe970b076bf4313d6b0388ffdae60275bf52aac7af398b6342e"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "/certs/pqc/root.pem"
+          }
+        ]
+      }
+    }
+  ]
+}

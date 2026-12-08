@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qscan"
+version = "0.1.0"
+description = "Crypto discovery and post-quantum readiness scanner: TLS endpoints, X.509 certificates and source code, exported as a CycloneDX 1.6 CBOM"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Shreyas Gupta" }]
+keywords = ["post-quantum", "pqc", "cbom", "cyclonedx", "ml-kem", "ml-dsa", "tls", "crypto-discovery"]
+dependencies = [
+    "cryptography>=44",
+    "typer>=0.15",
+    "rich>=13",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "cyclonedx-python-lib[json-validation]>=8"]
+
+[project.scripts]
+qscan = "qscan.cli:main"
+
+[project.urls]
+Repository = "https://github.com/contact-shreyas/qscan"
+
+[tool.setuptools.packages.find]
+include = ["qscan*"]
+
+[tool.setuptools.package-data]
+qscan = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: needs internet access (deselect with -m 'not network')"]

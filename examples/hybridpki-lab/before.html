@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QScan PQC Readiness Report</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e3e2dd;
+    --broken: #b42318; --qv: #c4520b; --weak: #a27c00; --unknown: #5b6470; --safe: #1f7a4d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151514; --panel: #1f1f1d; --text: #ecebe6; --muted: #a3a29c; --line: #34332f;
+            --broken: #ff6b5e; --qv: #ff9a4d; --weak: #e6c04a; --unknown: #a7b0bb; --safe: #4cc38a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin-bottom: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .n { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .card .l { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--vcolor); border-radius: 10px; padding: 14px 16px; margin-bottom: 24px; }
+  .wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 900px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  code { font: 12px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; word-break: break-all; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .broken { background: var(--broken); } .quantum-vulnerable { background: var(--qv); }
+  .weakened { background: var(--weak); } .unknown { background: var(--unknown); } .pqc-safe { background: var(--safe); }
+  .rec { color: var(--muted); font-size: 13px; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PQC Readiness Report</h1>
+  <div class="meta">Generated 2026-12-08 08:59 UTC by qscan 0.1.0 &middot; targets: lab:8444, /certs/classical/server.crt, /certs/classical/root.pem</div>
+
+  <div class="cards">
+    <div class="card"><div class="n">29<span style="font-size:14px">/100</span></div><div class="l">Readiness score</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--broken)">0</div><div class="l">Broken now</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--qv)">5</div><div class="l">Quantum-vulnerable</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--weak)">0</div><div class="l">Weakened</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--unknown)">0</div><div class="l">Review</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--safe)">2</div><div class="l">PQC-safe</div></div>
+    
+  </div>
+
+  <div class="verdict" style="--vcolor: var(--qv)"><strong>Not PQC-ready: 5 asset(s) rely on RSA/ECC/DH, which a cryptographically relevant quantum computer would break.</strong></div>
+
+  <div class="wrap">
+  <table>
+    <thead><tr><th>Risk</th><th>Source</th><th>Location</th><th>Algorithm</th><th>Usage</th><th>Detail / recommendation</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>certificate</td>
+        <td><code>/certs/classical/root.pem</code></td>
+        <td><strong>ECDSA-P-256</strong></td>
+        <td>certificate</td>
+        <td>HybridPKI Lab Classical (ECDSA P-256) Root CA: key ECDSA-P-256, signed with SHA256withECDSA, expires 2036-12-05, self-signed, CA certificate<div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>certificate</td>
+        <td><code>/certs/classical/server.crt#0</code></td>
+        <td><strong>ECDSA-P-256</strong></td>
+        <td>certificate</td>
+        <td>lab-classical: key ECDSA-P-256, signed with SHA256withECDSA, expires 2027-03-08<div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>certificate</td>
+        <td><code>/certs/classical/server.crt#1</code></td>
+        <td><strong>ECDSA-P-256</strong></td>
+        <td>certificate</td>
+        <td>HybridPKI Lab Classical (ECDSA P-256) Issuing CA: key ECDSA-P-256, signed with SHA256withECDSA, expires 2031-12-07, CA certificate<div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>tls</td>
+        <td><code>lab:8444</code></td>
+        <td><strong>ECDH-X25519</strong></td>
+        <td>TLS key exchange</td>
+        <td>no hybrid PQC group accepted (tested X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024); classical groups: x25519, secp256r1<div class="rec">Key exchange is the most urgent item (&#39;harvest now, decrypt later&#39;). Enable the hybrid X25519MLKEM768 TLS group now (OpenSSL 3.5+, BoringSSL, Go 1.24+), then move to ML-KEM (FIPS 203).</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>tls</td>
+        <td><code>lab:8444</code></td>
+        <td><strong>ECDSA-P-256</strong></td>
+        <td>server certificate</td>
+        <td>lab-classical: key ECDSA-P-256, signed with SHA256withECDSA, expires 2027-03-08<div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill pqc-safe">PQC-safe</span></td>
+        <td>tls</td>
+        <td><code>lab:8444</code></td>
+        <td><strong>TLS-1.3</strong></td>
+        <td>protocol versions</td>
+        <td>enabled: TLS-1.3, TLS-1.2<div class="rec">TLS 1.0/1.1 disabled.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill pqc-safe">PQC-safe</span></td>
+        <td>tls</td>
+        <td><code>lab:8444</code></td>
+        <td><strong>AES-256-GCM</strong></td>
+        <td>TLS bulk encryption</td>
+        <td>negotiated TLS_AES_256_GCM_SHA384 over TLSv1.3<div class="rec">No action needed: quantum-resistant under current NIST guidance.</div></td>
+      </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  <footer>Score: PQC-safe = 1, weakened = 0.5, everything else = 0, averaged over classified findings. Classification follows FIPS 203/204/205 and NIST IR 8547 (draft).</footer>
+</main>
+</body>
+</html>

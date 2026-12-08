@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QScan PQC Readiness Report</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e3e2dd;
+    --broken: #b42318; --qv: #c4520b; --weak: #a27c00; --unknown: #5b6470; --safe: #1f7a4d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151514; --panel: #1f1f1d; --text: #ecebe6; --muted: #a3a29c; --line: #34332f;
+            --broken: #ff6b5e; --qv: #ff9a4d; --weak: #e6c04a; --unknown: #a7b0bb; --safe: #4cc38a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin-bottom: 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .n { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .card .l { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--vcolor); border-radius: 10px; padding: 14px 16px; margin-bottom: 24px; }
+  .wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 900px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  code { font: 12px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; word-break: break-all; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .broken { background: var(--broken); } .quantum-vulnerable { background: var(--qv); }
+  .weakened { background: var(--weak); } .unknown { background: var(--unknown); } .pqc-safe { background: var(--safe); }
+  .rec { color: var(--muted); font-size: 13px; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PQC Readiness Report</h1>
+  <div class="meta">Generated 2026-12-08 08:59 UTC by qscan 0.1.0 &middot; targets: vulnerable</div>
+
+  <div class="cards">
+    <div class="card"><div class="n">15<span style="font-size:14px">/100</span></div><div class="l">Readiness score</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--broken)">14</div><div class="l">Broken now</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--qv)">8</div><div class="l">Quantum-vulnerable</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--weak)">0</div><div class="l">Weakened</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--unknown)">0</div><div class="l">Review</div></div>
+    
+    <div class="card"><div class="n" style="color: var(--safe)">4</div><div class="l">PQC-safe</div></div>
+    
+  </div>
+
+  <div class="verdict" style="--vcolor: var(--broken)"><strong>Not ready: 14 asset(s) are insecure today, fix these first.</strong></div>
+
+  <div class="wrap">
+  <table>
+    <thead><tr><th>Risk</th><th>Source</th><th>Location</th><th>Algorithm</th><th>Usage</th><th>Detail / recommendation</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>Legacy.java:8</code></td>
+        <td><strong>MD5</strong></td>
+        <td>hash</td>
+        <td>rule java-digest<br><code>MessageDigest md = MessageDigest.getInstance(&#34;MD5&#34;);</code><div class="rec">Collision attacks are practical today. Replace with SHA-256, SHA-384 or SHA3-256 immediately.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>Legacy.java:9</code></td>
+        <td><strong>AES-ECB</strong></td>
+        <td>encryption</td>
+        <td>rule java-cipher<br><code>Cipher c = Cipher.getInstance(&#34;AES&#34;);</code><div class="rec">ECB mode leaks plaintext patterns. Use an authenticated mode such as AES-256-GCM.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>Legacy.java:10</code></td>
+        <td><strong>SHA1withRSA</strong></td>
+        <td>signature</td>
+        <td>rule java-signature<br><code>Signature s = Signature.getInstance(&#34;SHA1withRSA&#34;);</code><div class="rec">Collision attacks are practical today. Replace with SHA-256, SHA-384 or SHA3-256 immediately.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>leaked.env:2</code></td>
+        <td><strong>RSA</strong></td>
+        <td>hardcoded private key</td>
+        <td>rule private-key-in-repo<br><code>SERVICE_KEY=&#34;-----BEGIN RSA PRIVATE KEY-----</code><div class="rec">A private key is committed to source. Treat it as compromised: rotate it and move secrets to a vault.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>legacy_crypto.py:9</code></td>
+        <td><strong>RSA-1024</strong></td>
+        <td>key generation</td>
+        <td>rule py-rsa-keygen<br><code>small = rsa.generate_private_key(public_exponent=65537, key_size=1024)</code><div class="rec">RSA keys below 2048 bits are breakable today. Replace immediately; plan for ML-DSA / ML-KEM.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>legacy_crypto.py:11</code></td>
+        <td><strong>MD5</strong></td>
+        <td>hash</td>
+        <td>rule py-hash-weak<br><code>digest = hashlib.md5(b&#34;password&#34;).hexdigest()</code><div class="rec">Collision attacks are practical today. Replace with SHA-256, SHA-384 or SHA3-256 immediately.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>legacy_crypto.py:12</code></td>
+        <td><strong>SHA-1</strong></td>
+        <td>hash</td>
+        <td>rule py-hash-weak<br><code>legacy = hashlib.sha1(b&#34;x&#34;)</code><div class="rec">Collision attacks are practical today. Replace with SHA-256, SHA-384 or SHA3-256 immediately.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>legacy_crypto.py:13</code></td>
+        <td><strong>3DES</strong></td>
+        <td>encryption</td>
+        <td>rule py-3des<br><code>cipher = algorithms.TripleDES(b&#34;k&#34; * 24)</code><div class="rec">Broken or deprecated cipher. Replace with AES-256-GCM or ChaCha20-Poly1305 immediately.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>legacy_crypto.py:14</code></td>
+        <td><strong>AES-ECB</strong></td>
+        <td>encryption</td>
+        <td>rule py-ecb<br><code>mode = modes.ECB()</code><div class="rec">ECB mode leaks plaintext patterns. Use an authenticated mode such as AES-256-GCM.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>main.go:18</code></td>
+        <td><strong>TLS-1.0</strong></td>
+        <td>TLS configuration</td>
+        <td>rule go-tls-min<br><code>cfg := &amp;tls.Config{MinVersion: tls.VersionTLS10, CurvePreferences: []tls.CurveID{tls.X25519MLKEM768}}</code><div class="rec">Disable TLS 1.0/1.1 (and SSL). Require TLS 1.2 at minimum, preferably TLS 1.3 only.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>nginx.conf:4</code></td>
+        <td><strong>TLS-1.0</strong></td>
+        <td>TLS configuration</td>
+        <td>rule conf-legacy-tls<br><code>ssl_protocols TLSv1 TLSv1.1 TLSv1.2;</code><div class="rec">Disable TLS 1.0/1.1 (and SSL). Require TLS 1.2 at minimum, preferably TLS 1.3 only.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>nginx.conf:5</code></td>
+        <td><strong>RC4</strong></td>
+        <td>TLS configuration</td>
+        <td>rule conf-weak-ciphers<br><code>ssl_ciphers HIGH:RC4:!aNULL;</code><div class="rec">Broken or deprecated cipher. Replace with AES-256-GCM or ChaCha20-Poly1305 immediately.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>server.js:6</code></td>
+        <td><strong>SHA-1</strong></td>
+        <td>hash</td>
+        <td>rule js-hash-weak<br><code>const hash = crypto.createHash(&#34;sha1&#34;).update(&#34;x&#34;).digest(&#34;hex&#34;);</code><div class="rec">Collision attacks are practical today. Replace with SHA-256, SHA-384 or SHA3-256 immediately.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill broken">Broken now</span></td>
+        <td>code</td>
+        <td><code>server.js:7</code></td>
+        <td><strong>3DES</strong></td>
+        <td>encryption</td>
+        <td>rule js-cipher<br><code>const c = crypto.createCipheriv(&#34;des-ede3-cbc&#34;, key, iv);</code><div class="rec">Broken or deprecated cipher. Replace with AES-256-GCM or ChaCha20-Poly1305 immediately.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>code</td>
+        <td><code>Legacy.java:7</code></td>
+        <td><strong>ECDSA</strong></td>
+        <td>key generation</td>
+        <td>rule java-kpg<br><code>KeyPairGenerator kpg = KeyPairGenerator.getInstance(&#34;EC&#34;);</code><div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>code</td>
+        <td><code>Legacy.java:11</code></td>
+        <td><strong>ECDH</strong></td>
+        <td>key agreement</td>
+        <td>rule java-keyagreement<br><code>KeyAgreement ka = KeyAgreement.getInstance(&#34;ECDH&#34;);</code><div class="rec">Key exchange is the most urgent item (&#39;harvest now, decrypt later&#39;). Enable the hybrid X25519MLKEM768 TLS group now (OpenSSL 3.5+, BoringSSL, Go 1.24+), then move to ML-KEM (FIPS 203).</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>code</td>
+        <td><code>legacy_crypto.py:8</code></td>
+        <td><strong>RSA-2048</strong></td>
+        <td>key generation</td>
+        <td>rule py-rsa-keygen<br><code>key = rsa.generate_private_key(public_exponent=65537, key_size=2048)</code><div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>code</td>
+        <td><code>legacy_crypto.py:10</code></td>
+        <td><strong>ECDSA-P-256</strong></td>
+        <td>key generation</td>
+        <td>rule py-ec-keygen<br><code>ec_key = ec.generate_private_key(ec.SECP256R1())</code><div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>code</td>
+        <td><code>main.go:14</code></td>
+        <td><strong>RSA-3072</strong></td>
+        <td>key generation</td>
+        <td>rule go-rsa<br><code>rsa.GenerateKey(rand.Reader, 3072)</code><div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>code</td>
+        <td><code>main.go:15</code></td>
+        <td><strong>ECDSA-P-384</strong></td>
+        <td>key generation</td>
+        <td>rule go-ecdsa<br><code>ecdsa.GenerateKey(elliptic.P384(), rand.Reader)</code><div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>code</td>
+        <td><code>server.js:4</code></td>
+        <td><strong>RSA</strong></td>
+        <td>key generation</td>
+        <td>rule js-keypair<br><code>const { publicKey, privateKey } = crypto.generateKeyPairSync(&#34;rsa&#34;, { modulusLength: 2048 });</code><div class="rec">Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill quantum-vulnerable">Quantum-vulnerable</span></td>
+        <td>code</td>
+        <td><code>server.js:5</code></td>
+        <td><strong>ECDH</strong></td>
+        <td>key agreement</td>
+        <td>rule js-ecdh<br><code>const ecdh = crypto.createECDH(&#34;prime256v1&#34;);</code><div class="rec">Key exchange is the most urgent item (&#39;harvest now, decrypt later&#39;). Enable the hybrid X25519MLKEM768 TLS group now (OpenSSL 3.5+, BoringSSL, Go 1.24+), then move to ML-KEM (FIPS 203).</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill pqc-safe">PQC-safe</span></td>
+        <td>code</td>
+        <td><code>main.go:16</code></td>
+        <td><strong>ML-KEM-768</strong></td>
+        <td>key encapsulation (PQC)</td>
+        <td>rule go-mlkem<br><code>dk, _ := mlkem.GenerateKey768()</code><div class="rec">No action needed: quantum-resistant under current NIST guidance.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill pqc-safe">PQC-safe</span></td>
+        <td>code</td>
+        <td><code>main.go:18</code></td>
+        <td><strong>X25519MLKEM768</strong></td>
+        <td>TLS key exchange</td>
+        <td>rule go-tls-hybrid<br><code>cfg := &amp;tls.Config{MinVersion: tls.VersionTLS10, CurvePreferences: []tls.CurveID{tls.X25519MLKEM768}}</code><div class="rec">No action needed: quantum-resistant under current NIST guidance.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill pqc-safe">PQC-safe</span></td>
+        <td>code</td>
+        <td><code>nginx.conf:10</code></td>
+        <td><strong>X25519MLKEM768</strong></td>
+        <td>TLS key exchange</td>
+        <td>rule conf-hybrid-group<br><code>ssl_ecdh_curve X25519MLKEM768:X25519;</code><div class="rec">No action needed: quantum-resistant under current NIST guidance.</div></td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill pqc-safe">PQC-safe</span></td>
+        <td>code</td>
+        <td><code>server.js:8</code></td>
+        <td><strong>AES-256-GCM</strong></td>
+        <td>encryption</td>
+        <td>rule js-cipher<br><code>const ok = crypto.createCipheriv(&#34;aes-256-gcm&#34;, key32, iv12);</code><div class="rec">No action needed: quantum-resistant under current NIST guidance.</div></td>
+      </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  <footer>Score: PQC-safe = 1, weakened = 0.5, everything else = 0, averaged over classified findings. Classification follows FIPS 203/204/205 and NIST IR 8547 (draft).</footer>
+</main>
+</body>
+</html>

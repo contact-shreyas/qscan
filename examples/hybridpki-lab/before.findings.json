@@ -1,0 +1,158 @@
+[
+  {
+    "source": "certificate",
+    "location": "/certs/classical/root.pem",
+    "asset_type": "certificate",
+    "algorithm": "ECDSA-P-256",
+    "usage": "certificate",
+    "risk": "quantum-vulnerable",
+    "recommendation": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.",
+    "detail": "HybridPKI Lab Classical (ECDSA P-256) Root CA: key ECDSA-P-256, signed with SHA256withECDSA, expires 2036-12-05, self-signed, CA certificate",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "subject": "CN=HybridPKI Lab Classical (ECDSA P-256) Root CA,O=HybridPKI Lab",
+      "issuer": "CN=HybridPKI Lab Classical (ECDSA P-256) Root CA,O=HybridPKI Lab",
+      "serial": "53834CB53EF4EF5B06693F1304D8296C636E7311",
+      "not_before": "2026-12-08T08:45:09+00:00",
+      "not_after": "2036-12-05T08:45:09+00:00",
+      "expired": false,
+      "self_signed": true,
+      "is_ca": true,
+      "public_key_algorithm": "ECDSA-P-256",
+      "signature_algorithm": "SHA256withECDSA",
+      "sha256": "32565eaf735c9430d00e6189206791599123292d18abf75e5a7cbed3fe60a4d8"
+    }
+  },
+  {
+    "source": "certificate",
+    "location": "/certs/classical/server.crt#0",
+    "asset_type": "certificate",
+    "algorithm": "ECDSA-P-256",
+    "usage": "certificate",
+    "risk": "quantum-vulnerable",
+    "recommendation": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.",
+    "detail": "lab-classical: key ECDSA-P-256, signed with SHA256withECDSA, expires 2027-03-08",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "subject": "O=HybridPKI Lab,CN=lab-classical",
+      "issuer": "O=HybridPKI Lab,CN=HybridPKI Lab Classical (ECDSA P-256) Issuing CA",
+      "serial": "43FA2D9FC3380BD1",
+      "not_before": "2026-12-08T08:45:09+00:00",
+      "not_after": "2027-03-08T08:45:09+00:00",
+      "expired": false,
+      "self_signed": false,
+      "is_ca": false,
+      "public_key_algorithm": "ECDSA-P-256",
+      "signature_algorithm": "SHA256withECDSA",
+      "sha256": "ab16fa203c00eae843595926edb8364164a025d73b1dd77cdbd82fa4726e534b"
+    }
+  },
+  {
+    "source": "certificate",
+    "location": "/certs/classical/server.crt#1",
+    "asset_type": "certificate",
+    "algorithm": "ECDSA-P-256",
+    "usage": "certificate",
+    "risk": "quantum-vulnerable",
+    "recommendation": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.",
+    "detail": "HybridPKI Lab Classical (ECDSA P-256) Issuing CA: key ECDSA-P-256, signed with SHA256withECDSA, expires 2031-12-07, CA certificate",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "subject": "O=HybridPKI Lab,CN=HybridPKI Lab Classical (ECDSA P-256) Issuing CA",
+      "issuer": "CN=HybridPKI Lab Classical (ECDSA P-256) Root CA,O=HybridPKI Lab",
+      "serial": "559CE015BB7CC045",
+      "not_before": "2026-12-08T08:45:09+00:00",
+      "not_after": "2031-12-07T08:45:09+00:00",
+      "expired": false,
+      "self_signed": false,
+      "is_ca": true,
+      "public_key_algorithm": "ECDSA-P-256",
+      "signature_algorithm": "SHA256withECDSA",
+      "sha256": "6e7b7e3b43098ff77627093ca61c8446ec38b027bab6bf2ea862f8267a8ea43e"
+    }
+  },
+  {
+    "source": "tls",
+    "location": "lab:8444",
+    "asset_type": "algorithm",
+    "algorithm": "ECDH-X25519",
+    "usage": "TLS key exchange",
+    "risk": "quantum-vulnerable",
+    "recommendation": "Key exchange is the most urgent item ('harvest now, decrypt later'). Enable the hybrid X25519MLKEM768 TLS group now (OpenSSL 3.5+, BoringSSL, Go 1.24+), then move to ML-KEM (FIPS 203).",
+    "detail": "no hybrid PQC group accepted (tested X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024); classical groups: x25519, secp256r1",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "groups": {
+        "X25519MLKEM768": "alert",
+        "SecP256r1MLKEM768": "alert",
+        "SecP384r1MLKEM1024": "alert",
+        "x25519": "accepted",
+        "secp256r1": "accepted"
+      }
+    }
+  },
+  {
+    "source": "tls",
+    "location": "lab:8444",
+    "asset_type": "certificate",
+    "algorithm": "ECDSA-P-256",
+    "usage": "server certificate",
+    "risk": "quantum-vulnerable",
+    "recommendation": "Plan migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). Start with internal PKI and code signing, keep algorithms configurable. NIST IR 8547 (draft) deprecates RSA/ECC after 2030 and disallows them after 2035.",
+    "detail": "lab-classical: key ECDSA-P-256, signed with SHA256withECDSA, expires 2027-03-08",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "subject": "O=HybridPKI Lab,CN=lab-classical",
+      "issuer": "O=HybridPKI Lab,CN=HybridPKI Lab Classical (ECDSA P-256) Issuing CA",
+      "serial": "43FA2D9FC3380BD1",
+      "not_before": "2026-12-08T08:45:09+00:00",
+      "not_after": "2027-03-08T08:45:09+00:00",
+      "expired": false,
+      "self_signed": false,
+      "is_ca": false,
+      "public_key_algorithm": "ECDSA-P-256",
+      "signature_algorithm": "SHA256withECDSA",
+      "sha256": "ab16fa203c00eae843595926edb8364164a025d73b1dd77cdbd82fa4726e534b"
+    }
+  },
+  {
+    "source": "tls",
+    "location": "lab:8444",
+    "asset_type": "protocol",
+    "algorithm": "TLS-1.3",
+    "usage": "protocol versions",
+    "risk": "pqc-safe",
+    "recommendation": "TLS 1.0/1.1 disabled.",
+    "detail": "enabled: TLS-1.3, TLS-1.2",
+    "line": null,
+    "evidence": null,
+    "extra": {
+      "versions": {
+        "TLS-1.3": true,
+        "TLS-1.2": true,
+        "TLS-1.1": false,
+        "TLS-1.0": false
+      },
+      "negotiated": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384"
+    }
+  },
+  {
+    "source": "tls",
+    "location": "lab:8444",
+    "asset_type": "algorithm",
+    "algorithm": "AES-256-GCM",
+    "usage": "TLS bulk encryption",
+    "risk": "pqc-safe",
+    "recommendation": "No action needed: quantum-resistant under current NIST guidance.",
+    "detail": "negotiated TLS_AES_256_GCM_SHA384 over TLSv1.3",
+    "line": null,
+    "evidence": null,
+    "extra": {}
+  }
+]

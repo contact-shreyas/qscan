@@ -1,0 +1,26 @@
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Risk               ┃ Location                      ┃ Algorithm           ┃ Usage               ┃ Detail                                            ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Quantum-vulnerable │ /certs/classical/root.pem     │ ECDSA-P-256         │ certificate         │ HybridPKI Lab Classical (ECDSA P-256) Root CA:    │
+│                    │                               │                     │                     │ key ECDSA-P-256, signed with SHA256withECDSA,     │
+│                    │                               │                     │                     │ expires 2036-12-05, self-signed, CA certificate   │
+│ Quantum-vulnerable │ /certs/classical/server.crt#0 │ ECDSA-P-256         │ certificate         │ lab-classical: key ECDSA-P-256, signed with       │
+│                    │                               │                     │                     │ SHA256withECDSA, expires 2027-03-08               │
+│ Quantum-vulnerable │ /certs/classical/server.crt#1 │ ECDSA-P-256         │ certificate         │ HybridPKI Lab Classical (ECDSA P-256) Issuing CA: │
+│                    │                               │                     │                     │ key ECDSA-P-256, signed with SHA256withECDSA,     │
+│                    │                               │                     │                     │ expires 2031-12-07, CA certificate                │
+│ Quantum-vulnerable │ lab:8444                      │ ECDH-X25519         │ TLS key exchange    │ no hybrid PQC group accepted (tested              │
+│                    │                               │                     │                     │ X25519MLKEM768, SecP256r1MLKEM768,                │
+│                    │                               │                     │                     │ SecP384r1MLKEM1024); classical groups: x25519,    │
+│                    │                               │                     │                     │ secp256r1                                         │
+│ Quantum-vulnerable │ lab:8444                      │ ECDSA-P-256         │ server certificate  │ lab-classical: key ECDSA-P-256, signed with       │
+│                    │                               │                     │                     │ SHA256withECDSA, expires 2027-03-08               │
+│ PQC-safe           │ lab:8444                      │ TLS-1.3             │ protocol versions   │ enabled: TLS-1.3, TLS-1.2                         │
+│ PQC-safe           │ lab:8444                      │ AES-256-GCM         │ TLS bulk encryption │ negotiated TLS_AES_256_GCM_SHA384 over TLSv1.3    │
+└────────────────────┴───────────────────────────────┴─────────────────────┴─────────────────────┴───────────────────────────────────────────────────┘
+
+Readiness score: 29/100   Broken now: 0   Quantum-vulnerable: 5   Weakened: 0   Review: 0   PQC-safe: 2
+Not PQC-ready: 5 asset(s) rely on RSA/ECC/DH, which a cryptographically relevant quantum computer would break.
+CBOM written to /out/before.cbom.json
+HTML report written to /out/before.html
+Findings written to /out/before.findings.json

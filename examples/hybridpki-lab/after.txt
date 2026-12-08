@@ -1,0 +1,24 @@
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Risk     ┃ Location                         ┃ Algorithm             ┃ Usage                ┃ Detail                                                ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ PQC-safe │ /certs/pqc/root.pem              │ ML-DSA-65             │ certificate          │ HybridPKI Lab Post-Quantum (ML-DSA-65) Root CA: key   │
+│          │                                  │                       │                      │ ML-DSA-65, signed with ML-DSA-65, expires 2036-12-05, │
+│          │                                  │                       │                      │ self-signed, CA certificate                           │
+│ PQC-safe │ /certs/pqc/server.crt#0          │ ML-DSA-65             │ certificate          │ lab-pqc: key ML-DSA-65, signed with ML-DSA-65,        │
+│          │                                  │                       │                      │ expires 2027-03-08                                    │
+│ PQC-safe │ /certs/pqc/server.crt#1          │ ML-DSA-65             │ certificate          │ HybridPKI Lab Post-Quantum (ML-DSA-65) Issuing CA:    │
+│          │                                  │                       │                      │ key ML-DSA-65, signed with ML-DSA-65, expires         │
+│          │                                  │                       │                      │ 2031-12-07, CA certificate                            │
+│ PQC-safe │ lab:8443                         │ TLS-1.3               │ protocol versions    │ enabled: TLS-1.3                                      │
+│ PQC-safe │ lab:8443                         │ X25519MLKEM768        │ TLS key exchange     │ hybrid PQC groups accepted: X25519MLKEM768; classical │
+│          │                                  │                       │                      │ also accepted: x25519                                 │
+│ PQC-safe │ lab:8443                         │ AES-256-GCM           │ TLS bulk encryption  │ negotiated TLS_AES_256_GCM_SHA384 over TLSv1.3        │
+│ PQC-safe │ lab:8443                         │ ML-DSA-65             │ server certificate   │ lab-pqc: key ML-DSA-65, signed with ML-DSA-65,        │
+│          │                                  │                       │                      │ expires 2027-03-08                                    │
+└──────────┴──────────────────────────────────┴───────────────────────┴──────────────────────┴───────────────────────────────────────────────────────┘
+
+Readiness score: 100/100   Broken now: 0   Quantum-vulnerable: 0   Weakened: 0   Review: 0   PQC-safe: 7
+PQC-ready: every detected asset is quantum-resistant.
+CBOM written to /out/after.cbom.json
+HTML report written to /out/after.html
+Findings written to /out/after.findings.json
