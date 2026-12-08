@@ -72,6 +72,38 @@ docker run --rm qscan tls cloudflare.com
 docker run --rm -v "$PWD:/scan" qscan code . --html report.html
 ```
 
+## Dashboard
+
+```bash
+pip install "qscan[web] @ git+https://github.com/contact-shreyas/qscan"
+qscan serve                      # http://localhost:8900
+```
+
+`qscan serve` starts a local web dashboard. It runs scans in the background, keeps every result (in `~/.qscan/scans`)
+so you can track migration progress, and exports a CBOM, HTML report or JSON per scan. It binds to localhost by
+default because it reads local paths and connects out on your behalf.
+
+| View | What it shows |
+|---|---|
+| **Overview** | Readiness score and verdict, risk distribution, PQC adoption (hybrid key exchange, ML-DSA certificates, PQC in code), top actions grouped by recommendation |
+| **TLS endpoints** | Per endpoint: hybrid ML-KEM support, certificate, enabled protocol versions (legacy flagged), cipher |
+| **Certificates** | Subject, where it was found, key and signature algorithm, expiry, self-signed/CA/expired flags |
+| **Code** | File:line, algorithm, matched code, filterable |
+| **Inventory** | Every distinct algorithm with occurrences, sources and the recommendation: a starting point for a crypto-agility plan |
+| **History** | Readiness score per scan over time |
+
+![QScan dashboard overview](docs/img/overview.png)
+
+<details><summary>More screenshots</summary>
+
+![TLS endpoints](docs/img/endpoints.png)
+![Algorithm inventory](docs/img/inventory.png)
+![Scan history](docs/img/history.png)
+
+</details>
+
+With Docker: `docker run --rm -p 127.0.0.1:8900:8900 qscan serve --host 0.0.0.0`.
+
 ### Use it as a CI gate
 
 `--fail-on {broken,quantum-vulnerable,weakened}` exits with code 2 when a finding at or above that severity exists:
@@ -91,7 +123,8 @@ qscan/
 ├── scanners/code.py     file walker + rules.py (48 explicit regex rules)
 ├── catalog.py           algorithm → risk class, NIST quantum level, OID, recommendation
 ├── cbom.py              CycloneDX 1.6 CBOM builder
-└── report.py / cli.py   HTML report, Rich console table, Typer CLI
+├── report.py / cli.py   HTML report, Rich console table, Typer CLI
+└── web/                 `qscan serve`: FastAPI + dependency-free HTML/JS dashboard, scan history on disk
 ```
 
 ### Detecting hybrid post-quantum key exchange without OpenSSL 3.5
@@ -149,7 +182,7 @@ The tests validate the output against the official CycloneDX 1.6 JSON schema.
 
 ```bash
 pip install -e ".[dev]"
-pytest                    # 66 tests; add -m "not network" to skip the live Cloudflare check
+pytest                    # 73 tests; add -m "not network" to skip the live Cloudflare check
 ```
 
 The tests cover:

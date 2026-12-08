@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QScan Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232a78d6'/><text x='16' y='21' font-size='14' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'>Q</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><div class="brand-mark">Q</div><div>QScan <small>PQC readiness</small></div></div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-view="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-view="endpoints">TLS endpoints</button>
+      <button role="tab" data-view="certificates">Certificates</button>
+      <button role="tab" data-view="code">Code</button>
+      <button role="tab" data-view="inventory">Inventory</button>
+      <button role="tab" data-view="findings">All findings</button>
+      <button role="tab" data-view="history">History</button>
+    </nav>
+    <div class="top-actions">
+      <button class="btn primary sm" data-goto="new">+ New scan</button>
+      <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="row" id="scanbar" style="margin-bottom:16px">
+    <label class="field" style="flex-direction:row;align-items:center;gap:8px">Scan
+      <select id="scan-pick" aria-label="Select scan" style="min-width:280px"></select>
+    </label>
+    <span id="scan-status"></span>
+    <span class="spacer"></span>
+    <div class="row" id="exports"></div>
+  </div>
+
+  <!-- ============================== OVERVIEW ============================== -->
+  <section class="view active" id="view-overview">
+    <div class="card">
+      <div class="hero">
+        <div class="hero-figure" id="ov-score">–</div>
+        <div class="hero-text">
+          <div class="verdict" id="ov-verdict">Readiness score</div>
+          <p id="ov-sub">Run a scan to see how much of your cryptography is quantum-safe.</p>
+          <div class="meter mt" aria-hidden="true"><span id="ov-meter" style="width:0"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g-5 mt" id="ov-tiles"></div>
+    <div class="grid g-2 mt">
+      <div class="card">
+        <div class="card-head"><h2>Risk distribution</h2><p>every finding in this scan</p></div>
+        <div id="ov-risk"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>PQC adoption</h2><p>what is already quantum-safe</p></div>
+        <div id="ov-adoption" class="stack"></div>
+      </div>
+    </div>
+    <div class="grid g-2 mt">
+      <div class="card">
+        <div class="card-head"><h2>Findings by source</h2><p>count</p></div>
+        <div id="ov-sources"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Top actions</h2><p>grouped recommendations, worst first</p></div>
+        <div id="ov-actions" class="stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-endpoints">
+    <div class="page-head"><div><h1>TLS endpoints</h1><p>Key exchange, certificate and protocol posture per endpoint.</p></div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Endpoint</th><th>Hybrid PQC key exchange</th><th>Certificate</th><th>Protocol versions</th><th>Cipher</th><th>Worst risk</th></tr></thead>
+      <tbody id="ep-rows"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-certificates">
+    <div class="page-head"><div><h1>Certificates</h1><p>From certificate files and from TLS handshakes.</p></div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Subject</th><th>Found at</th><th>Key</th><th>Signature</th><th>Expires</th><th>Flags</th><th>Risk</th></tr></thead>
+      <tbody id="cert-rows"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-code">
+    <div class="page-head"><div><h1>Code</h1><p>Cryptographic API usage, legacy configuration and committed keys.</p></div></div>
+    <div class="filters"><input type="search" id="code-search" placeholder="Filter by file, algorithm, rule…" aria-label="Filter code findings"><span class="spacer"></span><span class="hint" id="code-count"></span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Location</th><th>Algorithm</th><th>Usage</th><th>Evidence</th><th>Risk</th></tr></thead>
+      <tbody id="code-rows"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-inventory">
+    <div class="page-head"><div><h1>Algorithm inventory</h1><p>Every distinct algorithm found: the basis of a crypto-agility migration plan.</p></div></div>
+    <div class="grid g-2">
+      <div class="card span-2">
+        <div class="card-head"><h2>Occurrences per algorithm</h2><p>top 12</p></div>
+        <div id="inv-chart"></div>
+      </div>
+    </div>
+    <div class="table-wrap mt"><table>
+      <thead><tr><th>Algorithm</th><th>Risk</th><th class="num">Occurrences</th><th>Sources</th><th>Recommendation</th></tr></thead>
+      <tbody id="inv-rows"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-findings">
+    <div class="page-head"><div><h1>All findings</h1><p>Sorted by severity.</p></div></div>
+    <div class="filters">
+      <input type="search" id="f-search" placeholder="Search…" aria-label="Search findings">
+      <div class="seg" id="f-risk"><button aria-pressed="true" data-v="">Any risk</button><button aria-pressed="false" data-v="broken">Broken</button><button aria-pressed="false" data-v="quantum-vulnerable">Quantum-vulnerable</button><button aria-pressed="false" data-v="weakened">Weakened</button><button aria-pressed="false" data-v="pqc-safe">PQC-safe</button></div>
+      <div class="seg" id="f-source"><button aria-pressed="true" data-v="">All sources</button><button aria-pressed="false" data-v="tls">TLS</button><button aria-pressed="false" data-v="certificate">Certificates</button><button aria-pressed="false" data-v="code">Code</button></div>
+      <span class="spacer"></span><span class="hint" id="f-count"></span>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Risk</th><th>Source</th><th>Location</th><th>Algorithm</th><th>Usage</th><th>Detail &amp; recommendation</th></tr></thead>
+      <tbody id="f-rows"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-history">
+    <div class="page-head"><div><h1>History</h1><p>Every scan is kept, so you can track migration progress over time.</p></div></div>
+    <div class="card"><div class="card-head"><h2>Readiness score per scan</h2><p>oldest → newest</p></div><div id="hist-chart"></div></div>
+    <div class="table-wrap mt"><table>
+      <thead><tr><th>When</th><th>Scan</th><th class="num">Score</th><th>Findings</th><th class="num">Duration</th><th></th></tr></thead>
+      <tbody id="hist-rows"></tbody></table></div>
+  </section>
+
+  <section class="view" id="view-new">
+    <div class="page-head"><div><h1>New scan</h1><p>Runs on this machine. <span class="hint" id="env-info"></span></p></div></div>
+    <form class="card stack" id="scan-form">
+      <label class="field">Name <span class="hint">optional</span><input name="name" placeholder="e.g. production edge, Q4" autocomplete="off"></label>
+      <div class="grid g-3">
+        <label class="field">TLS endpoints <span class="hint">host[:port] or URL, one per line</span><textarea name="tls" rows="6" placeholder="cloudflare.com&#10;github.com&#10;localhost:8443"></textarea></label>
+        <label class="field">Certificate files or folders <span class="hint">one path per line</span><textarea name="certs" rows="6" placeholder="/etc/ssl/my-service.pem"></textarea></label>
+        <label class="field">Source code folders <span class="hint">one path per line</span><textarea name="code" rows="6" placeholder="C:\projects\my-app"></textarea></label>
+      </div>
+      <div class="grid g-3">
+        <label class="field">Extra trust anchor <span class="hint">PEM, optional</span><input name="ca_file" placeholder="path/to/root.pem" autocomplete="off"></label>
+        <label class="field">Timeout (s) <input name="timeout" type="number" value="6" min="1" max="30"></label>
+        <label class="field">Presets
+          <div class="row"><button type="button" class="btn sm" data-preset="public">Public sites</button><button type="button" class="btn sm" data-preset="lab">HybridPKI lab</button></div>
+        </label>
+      </div>
+      <div class="row"><button class="btn primary" type="submit" id="scan-btn">Start scan</button><span class="hint" id="scan-msg"></span></div>
+    </form>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

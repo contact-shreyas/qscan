@@ -141,6 +141,26 @@ def code_cmd(
 
 
 @app.command()
+def serve(
+    host: Annotated[str, typer.Option(help="Interface to bind. Keep the default unless you know why: the server reads local paths.")] = "127.0.0.1",
+    port: Annotated[int, typer.Option(help="Port for the dashboard.")] = 8900,
+    data_dir: Annotated[Path, typer.Option("--data-dir", help="Where scan results are stored.")] = Path.home() / ".qscan" / "scans",
+):
+    """Start the web dashboard (needs: pip install "qscan[web]")."""
+    try:
+        import uvicorn
+
+        from .web.server import create_app
+    except ImportError:
+        console.print('[red]The dashboard needs extra packages:[/] pip install "qscan[web]"')
+        raise typer.Exit(1)
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        console.print(f"[yellow]Warning:[/] binding to {host} lets anyone who can reach it run scans from this machine.")
+    console.print(f"QScan dashboard on [bold]http://{'localhost' if host in ('127.0.0.1', '::1') else host}:{port}[/]  (results in {data_dir})")
+    uvicorn.run(create_app(data_dir), host=host, port=port, log_level="warning")
+
+
+@app.command()
 def version():
     """Print the qscan version."""
     console.print(f"qscan {__version__}")

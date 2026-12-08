@@ -52,3 +52,7 @@ class Finding:
         d = asdict(self)
         d["risk"] = self.risk.value
         return d
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "Finding":
+        return cls(**{**d, "risk": Risk(d["risk"])})
